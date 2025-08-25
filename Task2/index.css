@@ -1,0 +1,106 @@
+/* Reset some default styles */
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f8fc;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/*  container */
+form {
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+  width: 100%;
+  padding: 1.5em;
+  background: #c4e3e3;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(25, 123, 197, 0.15);
+}
+
+/* Labels */
+form label {
+  margin-bottom: 0.3em;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Inputs & textarea */
+form input[type="text"],
+form input[type="email"],
+form textarea {
+  padding: 0.75em;
+  margin-bottom: 1.2em;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1em;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+/* Focus effect */
+form input:focus,
+form textarea:focus {
+  border-color: #197bc5;
+  box-shadow: 0 0 6px rgba(25, 123, 197, 0.2);
+}
+
+/* Textarea styling */
+form textarea {
+  resize: none;
+  min-height: 50px;
+}
+
+/* Submit button */
+form input[type="submit"] {
+  background: #4622b5;
+  color: rgb(244, 244, 244);
+  padding: 0.7em;
+  border: none;
+  border-radius: 6px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background 0.5s ease, transform 0.5s ease;
+}
+
+/*The Hover & click effect */
+form input[type="submit"]:hover {
+  background: #084676;
+}
+
+form input[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  body {
+    padding: 0.5em;
+  }
+
+  form {
+    padding: 1em;
+    border-radius: 8px;
+  }
+
+  form input,
+  form textarea,
+  form input[type="submit"] {
+    font-size: 0.95rem;
+  }
+}
+
+/* Desktops */
+@media (min-width: 1024px) {
+  form {
+    max-width: 600px;
+  }
+}

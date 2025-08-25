@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>contact form</title>
+</head>
+<body>
+    
+    <form action="" id="contactform">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" required>
+        <br/>
+        <label for="Email">Email:</label>
+        <input type="email" id="Email" required>
+        <br/>
+        <label for="Subject">Subject:</label>
+        <input type="text" id="Subject" required>
+        <br/>
+        <label for="Message">Message:</label>
+        <textarea id="Message" required></textarea>
+        <br/>
+        <input type="submit" value="Submit">
+    </form>
+
+<!-- javascript validation -->
+    <script>
+    const form = document.getElementById("contactform");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault(); // stop form from submitting immediately
+
+      // Get input values
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const subject = document.getElementById("subject").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      // Validate fields
+      if (!name || !email || !subject || !message) {
+        alert("Please fill in all fields before submitting");
+        return;
+      }
+
+      // Validate email format (basic check)
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        alert("enter a valid email address.");
+        return;
+      }
+
+      // If everything is valid
+      alert("Form submitted successfully!");
+      form.reset(); // clear form after submission
+    });
+  </script>
+</body>
+</html>

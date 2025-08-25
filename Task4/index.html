@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Personal Blog</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #2563eb;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .filter-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .filter-buttons button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 20px;
+      background: #e5e7eb;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .filter-buttons button.active {
+      background: #2563eb;
+      color: white;
+    }
+
+    .search-box {
+      margin-top: 10px;
+    }
+
+    .search-box input {
+      padding: 8px 12px;
+      width: 250px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 4px rgba(37, 99, 235, 0.3);
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      color: #111827;
+    }
+
+    .card .date {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #374151;
+      font-size: 0.95rem;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 20px 0;
+    }
+
+    .pagination button {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      background: #e5e7eb;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .pagination button.active {
+      background: #2563eb;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>My Personal Blog</h1>
+  </header>
+
+  <!-- Filter + Search -->
+  <div class="filter-section">
+    <div class="filter-buttons">
+      <button class="active" onclick="filterPosts('All')">All</button>
+      <button onclick="filterPosts('Tech')">Tech</button>
+      <button onclick="filterPosts('Travel')">Travel</button>
+      <button onclick="filterPosts('Food')">Food</button>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search posts by title..." oninput="searchPosts()" />
+    </div>
+  </div>
+
+  <!-- Blog Posts Grid -->
+  <div class="blog-grid" id="blogGrid"></div>
+
+  <!-- Pagination -->
+  <div class="pagination" id="pagination"></div>
+
+  <script>
+    // some blogs
+    const blogPosts = [
+      { id: 1, title: "The AI", category: "Tech", date: "2025-08-20", image: "https://via.placeholder.com/400x200", description: "Exploring how AI is shaping industries and daily life..." },
+      { id: 2, title: "Best Spots in World", category: "Travel", date: "2025-07-15", image: "https://via.placeholder.com/400x200", description: "A guide to must-visit locations in the world..." },
+      { id: 3, title: "Healthy Smoothie Recipes", category: "Food", date: "2025-06-10", image: "https://via.placeholder.com/400x200", description: "3 easy smoothie recipes packed with nutrition..." },
+      { id: 4, title: "React Performance Tips", category: "Tech", date: "2025-05-25", image: "https://via.placeholder.com/400x200", description: "Improve your React apps with these performance hacks..." },
+      { id: 5, title: "Exploring Japan", category: "Travel", date: "2025-04-18", image: "https://via.placeholder.com/400x200", description: "Top destinations and cultural highlights in Japan..." },
+      { id: 6, title: "Quick Meals", category: "Food", date: "2025-03-12", image: "https://via.placeholder.com/400x200", description: "Fast and tasty meals for busy weekdays..." }
+    ];
+
+    let currentCategory = "All";
+    let currentPage = 1;
+    let searchQuery = "";
+    const postsPerPage = 4;
+
+    function renderPosts() {
+      const blogGrid = document.getElementById("blogGrid");
+      blogGrid.innerHTML = "";
+
+      // Filtering by category
+      let filtered = currentCategory === "All"
+        ? blogPosts
+        : blogPosts.filter(p => p.category === currentCategory);
+
+      // Filtering by search query
+      if (searchQuery.trim() !== "") {
+        filtered = filtered.filter(p =>
+          p.title.toLowerCase().includes(searchQuery.toLowerCase())
+        );
+      }
+
+      // showing limited number of post 
+      const start = (currentPage - 1) * postsPerPage;
+      const end = start + postsPerPage;
+      const paginatedPosts = filtered.slice(start, end);
+
+      // Render posts
+      if (paginatedPosts.length === 0) {
+        blogGrid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#6b7280;">No posts found.</p>`;
+      } else {
+        paginatedPosts.forEach(post => {
+          const card = `
+            <div class="card">
+              <img src="${post.image}" alt="${post.title}">
+              <div class="card-content">
+                <h3>${post.title}</h3>
+                <div class="date">${post.date} • ${post.category}</div>
+                <p>${post.description}</p>
+              </div>
+            </div>
+          `;
+          blogGrid.innerHTML += card;
+        });
+      }
+
+      // Render limited number of post 
+      renderPagination(filtered.length);
+    }
+
+    function renderPagination(totalPosts) {
+      const pagination = document.getElementById("pagination");
+      pagination.innerHTML = "";
+      const totalPages = Math.ceil(totalPosts / postsPerPage);
+
+      for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement("button");
+        btn.textContent = i;
+        if (i === currentPage) btn.classList.add("active");
+        btn.addEventListener("click", () => {
+          currentPage = i;
+          renderPosts();
+        });
+        pagination.appendChild(btn);
+      }
+    }
+
+    function filterPosts(category) {
+      currentCategory = category;
+      currentPage = 1;
+
+      // Update active button
+      document.querySelectorAll(".filter-buttons button").forEach(btn => {
+        btn.classList.remove("active");
+        if (btn.textContent === category) btn.classList.add("active");
+      });
+
+      renderPosts();
+    }
+
+    function searchPosts() {
+      searchQuery = document.getElementById("searchInput").value;
+      currentPage = 1;
+      renderPosts();
+    }
+
+    // Initial render
+    renderPosts();
+  </script>
+
+</body>
+</html>
